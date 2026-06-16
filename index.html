@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Corner Cuts Barbershop — Your Neighborhood Shop</title>
+<meta name="description" content="Corner Cuts Barbershop — walk-ins welcome, families welcome, se habla español. Cuts, fades, beards, styling, and color in your neighborhood.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Nunito: rounded letterforms perfectly match "rounded, approachable" brief.
+     All weights from 400–900, used as a single-family system throughout. -->
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   CORNER CUTS BARBERSHOP
+   Single-file demo with EN / ES language toggle.
+   Swap copy, phone, address, hours, Instagram freely.
+
+   Palette : blue #1d70b8  · warm-red #d42a2a  · cream #fdf9f5
+             sky  #e5f1fb  · rose     #fde8e8   · mid  #f3eeea
+   Type    : Nunito (all weights) — rounded letterforms carry the
+             "approachable, community-first" brief throughout.
+   Signatures:
+     1. EN/ES toggle — data-en/data-es on every heading, label
+        and button; one JS function swaps them all.
+     2. Dual-color service cards — blue for barber, rose for salon.
+        The color encodes what type of service it is at a glance.
+   ============================================================ */
+
+:root {
+  --blue:      #1d70b8;
+  --blue-d:    #145390;
+  --blue-l:    #e5f1fb;
+  --blue-card: #daedf9;
+  --red:       #d42a2a;
+  --red-d:     #a82020;
+  --red-card:  #fde8e8;
+  --cream:     #fdf9f5;
+  --mid:       #f3eeea;
+  --line:      #e3dcd4;
+  --text:      #1a2b3c;
+  --text-soft: #5a6a7a;
+  --shadow:    0 4px 18px rgba(0,0,0,.09);
+  --shadow-sm: 0 2px 10px rgba(0,0,0,.07);
+  --r-sm:  8px;
+  --r-md:  16px;
+  --r-lg:  24px;
+  --r-pill:50px;
+  --maxw:  980px;
+}
+
+/* ---------- reset ---------- */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+body {
+  background: var(--cream);
+  color: var(--text);
+  font-family: "Nunito", system-ui, -apple-system, sans-serif;
+  font-weight: 400;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+a   { color: inherit; text-decoration: none; }
+img { max-width:100%; display:block; }
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+  border-radius: var(--r-sm);
+}
+
+/* ---------- layout ---------- */
+.wrap {
+  width: 100%;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 22px;
+}
+
+/* ---------- shared type ---------- */
+.eyebrow {
+  display: block;
+  font-size: .7rem;
+  font-weight: 800;
+  letter-spacing: .32em;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 8px;
+}
+.sec-h {
+  font-size: clamp(1.65rem, 4.8vw, 2.5rem);
+  font-weight: 900;
+  line-height: 1.15;
+  color: var(--text);
+}
+
+/* ============================================================
+   EN / ES LANGUAGE TOGGLE
+   A small pill switcher in the header.
+   ============================================================ */
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(255,255,255,.14);
+  border-radius: var(--r-pill);
+  padding: 3px;
+  gap: 1px;
+}
+.lang-btn {
+  font-family: "Nunito", sans-serif;
+  font-size: .76rem;
+  font-weight: 900;
+  letter-spacing: .1em;
+  padding: 5px 13px;
+  border: none;
+  border-radius: var(--r-pill);
+  cursor: pointer;
+  background: transparent;
+  color: rgba(255,255,255,.55);
+  transition: background .16s ease, color .16s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.lang-btn.active {
+  background: #fff;
+  color: var(--blue);
+  box-shadow: 0 1px 5px rgba(0,0,0,.14);
+}
+.lang-btn:not(.active):hover { color: rgba(255,255,255,.85); }
+
+/* ============================================================
+   TOPBAR
+   ============================================================ */
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--blue);
+  padding: 13px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  box-shadow: 0 2px 12px rgba(29,112,184,.3);
+}
+.topbar .tb-brand {
+  font-size: .98rem;
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: .01em;
+  white-space: nowrap;
+}
+.topbar .tb-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+.topbar .tb-book {
+  font-family: "Nunito", sans-serif;
+  font-size: .76rem;
+  font-weight: 800;
+  color: #fff;
+  background: var(--red);
+  border-radius: var(--r-pill);
+  padding: 7px 16px;
+  white-space: nowrap;
+  transition: background .16s ease, transform .12s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.topbar .tb-book:hover { background: var(--red-d); transform: translateY(-1px); }
+
+/* ============================================================
+   1 · HERO
+   ============================================================ */
+.hero {
+  min-height: 90svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 68px 22px 80px;
+  position: relative;
+  overflow: hidden;
+  /* Light, airy gradient — the FIRST light-background hero in this series */
+  background: linear-gradient(148deg, var(--blue-l) 0%, var(--cream) 52%);
+}
+
+/* Soft ambient circles — warmth, not clutter */
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 560px; height: 560px;
+  top: -200px; right: -140px;
+  border-radius: 50%;
+  background: rgba(29,112,184,.07);
+  pointer-events: none;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 340px; height: 340px;
+  bottom: -120px; left: -80px;
+  border-radius: 50%;
+  background: rgba(212,42,42,.06);
+  pointer-events: none;
+}
+
+.hero .hero-inner {
+  position: relative; z-index:1;
+  max-width: 640px;
+}
+
+/* "Your Neighborhood Barbershop" pill tag above the name */
+.hero .hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--blue-card);
+  color: var(--blue);
+  border-radius: var(--r-pill);
+  padding: 7px 18px;
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  margin-bottom: 28px;
+}
+
+/* Shop name — friendly, large, rounded */
+.hero .shop-name {
+  font-size: clamp(2.8rem, 12vw, 5.8rem);
+  font-weight: 900;
+  line-height: 1.02;
+  letter-spacing: -.01em;
+  color: var(--blue);
+  margin-bottom: 6px;
+}
+.hero .shop-name .word-cuts { color: var(--red); }
+.hero .shop-name .sub {
+  display: block;
+  font-size: .42em;
+  font-weight: 700;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+  margin-top: 6px;
+}
+
+/* Welcome heading — translated by the toggle */
+.hero .hero-welcome {
+  font-size: clamp(1.1rem, 4vw, 1.5rem);
+  font-weight: 800;
+  color: var(--text);
+  margin: 22px 0 8px;
+}
+.hero .hero-tagline {
+  font-size: clamp(.94rem, 3vw, 1.08rem);
+  font-weight: 500;
+  color: var(--text-soft);
+  max-width: 38ch;
+  margin: 0 auto 34px;
+  line-height: 1.68;
+}
+
+/* CTA row */
+.hero .cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.btn-red {
+  display: inline-block;
+  font-family: "Nunito", sans-serif;
+  font-size: 1rem;
+  font-weight: 800;
+  padding: 16px 40px;
+  background: var(--red);
+  color: #fff;
+  border: 2px solid var(--red);
+  border-radius: var(--r-pill);
+  cursor: pointer;
+  box-shadow: 0 4px 18px rgba(212,42,42,.3);
+  transition: background .16s ease, transform .12s ease, box-shadow .16s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn-red:hover {
+  background: var(--red-d);
+  border-color: var(--red-d);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(212,42,42,.35);
+}
+.btn-red:active { transform: translateY(0); }
+
+.btn-blue-outline {
+  display: inline-block;
+  font-family: "Nunito", sans-serif;
+  font-size: .95rem;
+  font-weight: 700;
+  padding: 14px 32px;
+  background: transparent;
+  color: var(--blue);
+  border: 2px solid var(--blue);
+  border-radius: var(--r-pill);
+  cursor: pointer;
+  transition: background .16s ease, color .16s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn-blue-outline:hover { background: var(--blue); color: #fff; }
+
+.hero .hero-note {
+  font-size: .8rem;
+  font-weight: 600;
+  color: var(--text-soft);
+}
+
+/* ============================================================
+   2 · SERVICES
+   ============================================================ */
+.services {
+  padding: 88px 0 80px;
+  background: var(--mid);
+}
+.services .sec-top {
+  text-align: center;
+  margin-bottom: 52px;
+}
+
+/* Service category section */
+.svc-cat { margin-bottom: 44px; }
+.svc-cat:last-child { margin-bottom: 0; }
+
+/* Category header with right-side rule */
+.svc-cat-hd {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.svc-cat-hd::after {
+  content: "";
+  flex: 1; height: 1.5px;
+  background: var(--line);
+}
+.cat-label {
+  font-size: .72rem;
+  font-weight: 900;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.cat-label.blue { color: var(--blue); }
+.cat-label.red  { color: var(--red); }
+
+/* Card grid — 1 col mobile, 2 col ≥ 520px */
+.svc-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+/* -----------------------------------------------
+   SERVICE CARD — THE SIGNATURE ELEMENT.
+   Blue-tinted for barber, rose-tinted for salon.
+   Color encodes information, not just style.
+   ----------------------------------------------- */
+.svc-card {
+  border-radius: var(--r-md);
+  padding: 22px 20px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  box-shadow: var(--shadow-sm);
+  transition: transform .16s ease, box-shadow .16s ease;
+}
+.svc-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+
+/* Blue variant — barber services */
+.svc-card.blue-card {
+  background: var(--blue-card);
+  border: 1.5px solid rgba(29,112,184,.16);
+}
+/* Rose variant — salon services */
+.svc-card.rose-card {
+  background: var(--red-card);
+  border: 1.5px solid rgba(212,42,42,.16);
+}
+
+.svc-card .c-name {
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.blue-card .c-name { color: var(--blue-d); }
+.rose-card .c-name { color: var(--red-d); }
+
+.svc-card .c-desc {
+  font-size: .84rem;
+  font-weight: 500;
+  color: var(--text-soft);
+  line-height: 1.52;
+  flex: 1;
+}
+
+.svc-card .c-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14px;
+  gap: 8px;
+}
+.svc-card .c-price {
+  font-size: 1.45rem;
+  font-weight: 900;
+  line-height: 1;
+}
+.blue-card .c-price { color: var(--blue); }
+.rose-card .c-price { color: var(--red); }
+
+/* Inline book button on each card */
+.svc-card .c-book-btn {
+  font-family: "Nunito", sans-serif;
+  font-size: .76rem;
+  font-weight: 800;
+  border: none;
+  border-radius: var(--r-pill);
+  padding: 8px 18px;
+  cursor: pointer;
+  transition: background .14s ease, transform .1s ease;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+}
+.blue-card .c-book-btn { background: var(--blue); color: #fff; }
+.blue-card .c-book-btn:hover { background: var(--blue-d); transform: scale(1.04); }
+.rose-card .c-book-btn { background: var(--red);  color: #fff; }
+.rose-card .c-book-btn:hover { background: var(--red-d);  transform: scale(1.04); }
+
+/* Services footer note */
+.services .svc-note {
+  margin-top: 40px;
+  text-align: center;
+  font-size: .84rem;
+  font-weight: 600;
+  color: var(--text-soft);
+}
+.services .svc-note strong { color: var(--blue); }
+
+/* ============================================================
+   3 · COMMUNITY BLURB
+   ============================================================ */
+.community {
+  padding: 80px 0;
+  background: var(--blue);
+  position: relative;
+  overflow: hidden;
+}
+.community::before {
+  content: "";
+  position: absolute;
+  top: -80px; right: -80px;
+  width: 320px; height: 320px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.05);
+  pointer-events: none;
+}
+.community::after {
+  content: "";
+  position: absolute;
+  bottom: -60px; left: -60px;
+  width: 220px; height: 220px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.04);
+  pointer-events: none;
+}
+
+.community .comm-inner {
+  position: relative; z-index:1;
+  max-width: 680px;
+  margin: 0 auto;
+  text-align: center;
+}
+.community .eyebrow  { color: rgba(255,255,255,.55); }
+.community .comm-h {
+  font-size: clamp(1.65rem, 5.5vw, 2.7rem);
+  font-weight: 900;
+  color: #fff;
+  line-height: 1.18;
+  margin: 8px 0 22px;
+}
+.community .comm-p {
+  font-size: 1.02rem;
+  font-weight: 500;
+  color: rgba(255,255,255,.8);
+  max-width: 50ch;
+  margin: 0 auto 30px;
+  line-height: 1.78;
+}
+.community .comm-p strong { color: #fff; font-weight: 800; }
+
+/* Feature pills */
+.comm-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 9px;
+  margin-bottom: 34px;
+}
+.comm-pill {
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.2);
+  color: #fff;
+  border-radius: var(--r-pill);
+  padding: 8px 18px;
+  font-size: .8rem;
+  font-weight: 700;
+}
+
+.btn-white {
+  display: inline-block;
+  font-family: "Nunito", sans-serif;
+  font-size: .92rem;
+  font-weight: 800;
+  color: var(--blue);
+  background: #fff;
+  border-radius: var(--r-pill);
+  padding: 14px 38px;
+  transition: background .16s ease, transform .12s ease;
+}
+.btn-white:hover { background: var(--cream); transform: translateY(-1px); }
+
+/* ============================================================
+   4 · GALLERY
+   ============================================================ */
+.gallery {
+  padding: 80px 0;
+  background: var(--cream);
+}
+.gallery .sec-top { text-align: center; margin-bottom: 40px; }
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.gphoto {
+  border-radius: var(--r-md);
+  aspect-ratio: 4/3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  overflow: hidden;
+  border: 1.5px solid var(--line);
+  /* Warm-toned placeholder with subtle brand-color wash */
+  background:
+    linear-gradient(138deg, rgba(29,112,184,.07) 0%, rgba(212,42,42,.05) 100%),
+    repeating-linear-gradient(
+      128deg,
+      #ede7dc 0 14px,
+      #e6ded0 14px 28px
+    );
+  transition: box-shadow .18s ease, transform .18s ease;
+}
+.gphoto:hover {
+  box-shadow: var(--shadow);
+  transform: translateY(-2px);
+}
+.gphoto .ph-ico {
+  font-size: 1.5rem;
+  opacity: .3;
+  color: var(--blue);
+  line-height: 1;
+}
+.gphoto .ph-lbl {
+  font-size: .63rem;
+  font-weight: 800;
+  letter-spacing: .32em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+  opacity: .65;
+}
+.gphoto .ph-cap {
+  font-size: .72rem;
+  font-weight: 500;
+  font-style: italic;
+  color: var(--text-soft);
+  opacity: .5;
+  text-align: center;
+  padding: 0 8px;
+}
+
+/* ============================================================
+   5 · HOURS & CONTACT
+   ============================================================ */
+.visit {
+  padding: 80px 0;
+  background: var(--mid);
+}
+.visit .sec-top { text-align: center; margin-bottom: 48px; }
+
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+/* White rounded cards for hours and contact */
+.info-card {
+  background: var(--cream);
+  border-radius: var(--r-md);
+  padding: 28px 24px;
+  border: 1.5px solid var(--line);
+  box-shadow: var(--shadow-sm);
+}
+.info-card .ic-lbl {
+  display: block;
+  font-size: .7rem;
+  font-weight: 800;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 18px;
+}
+
+/* Hours table */
+.htbl { width:100%; border-collapse:collapse; }
+.htbl tr { border-bottom: 1px solid var(--line); }
+.htbl td { padding: 11px 4px; font-size: .92rem; font-weight: 500; }
+.htbl td:first-child { color: var(--text); padding-right: 12px; }
+.htbl td:last-child  { text-align:right; color: var(--text-soft); }
+.htbl tr.closed td   { opacity: .4; }
+.htbl tr.closed td:last-child { font-style: italic; }
+.htbl tr:last-child  { border-bottom: none; }
+
+.hours-note {
+  margin-top: 14px;
+  font-size: .8rem;
+  font-weight: 600;
+  color: var(--text-soft);
+}
+.hours-note strong { color: var(--blue); }
+
+/* Contact rows */
+.crows { display:flex; flex-direction:column; gap: 16px; }
+.crow  {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.crow .crow-ico {
+  width: 38px; height: 38px;
+  border-radius: var(--r-sm);
+  background: var(--blue-l);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: .94rem;
+  flex-shrink: 0;
+}
+.crow .crow-txt {
+  font-size: .9rem;
+  font-weight: 500;
+  color: var(--text-soft);
+  line-height: 1.6;
+  padding-top: 4px;
+}
+.crow .crow-txt strong { display:block; font-weight: 700; color: var(--text); font-size: .8rem; letter-spacing: .04em; text-transform:uppercase; margin-bottom:2px; }
+.crow .crow-txt a { color: var(--blue); font-weight: 700; transition: color .14s ease; }
+.crow .crow-txt a:hover { color: var(--blue-d); }
+.crow .crow-txt .ig-link { color: var(--red); }
+.crow .crow-txt .ig-link:hover { color: var(--red-d); }
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer {
+  background: var(--blue-d);
+  padding: 50px 0 28px;
+  text-align: center;
+}
+.footer .f-name {
+  font-size: clamp(1.5rem, 5vw, 2rem);
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: .01em;
+}
+.footer .f-name .word-cuts { color: rgba(255,255,255,.55); }
+.footer .f-tagline {
+  font-size: .84rem;
+  font-weight: 500;
+  color: rgba(255,255,255,.45);
+  margin: 8px 0 24px;
+}
+.footer .f-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 24px;
+  margin-bottom: 24px;
+}
+.footer .f-links a {
+  font-size: .8rem;
+  font-weight: 700;
+  color: rgba(255,255,255,.5);
+  transition: color .14s ease;
+}
+.footer .f-links a:hover { color: #fff; }
+.footer .f-copy {
+  font-size: .66rem;
+  letter-spacing: .1em;
+  color: rgba(255,255,255,.22);
+}
+
+/* ============================================================
+   RESPONSIVE — mobile-first
+   ============================================================ */
+/* 2 col cards at 520px+ */
+@media (min-width: 520px) {
+  .svc-grid { grid-template-columns: repeat(2, 1fr); }
+}
+/* 2-col info at 640px+ */
+@media (min-width: 640px) {
+  .info-grid { grid-template-columns: 1fr 1fr; max-width: none; }
+}
+/* Full-width wrap padding at 900px+ */
+@media (min-width: 900px) {
+  .wrap  { padding: 0 40px; }
+  .topbar { padding: 15px 40px; }
+  .hero  { padding: 80px 40px 96px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== TOPBAR ===== -->
+<header class="topbar">
+  <span class="tb-brand">✂ Corner Cuts</span>
+  <div class="tb-right">
+    <a href="#visit" class="tb-book" data-en="Book Now" data-es="Reserva Ahora">Book Now</a>
+    <div class="lang-switch" role="group" aria-label="Language / Idioma">
+      <button class="lang-btn active" id="btn-en" onclick="setLang('en')" aria-pressed="true">EN</button>
+      <button class="lang-btn"        id="btn-es" onclick="setLang('es')" aria-pressed="false">ES</button>
+    </div>
+  </div>
+</header>
+
+
+<!-- ===== 1 · HERO ===== -->
+<section class="hero">
+  <div class="hero-inner">
+
+    <div class="hero-pill" aria-hidden="true">
+      <span>✂</span>
+      <span data-en="Your Neighborhood Barbershop" data-es="Tu Barbería del Barrio">Your Neighborhood Barbershop</span>
+    </div>
+
+    <h1 class="shop-name">
+      Corner <span class="word-cuts">Cuts</span>
+      <span class="sub" data-en="Barbershop &amp; Salon" data-es="Barbería y Salón">Barbershop &amp; Salon</span>
+    </h1>
+
+    <p class="hero-welcome" data-en="Welcome to the family!" data-es="¡Bienvenidos a la familia!">
+      Welcome to the family!
+    </p>
+
+    <p class="hero-tagline" data-en="Great cuts for everyone — kids, parents, grandpas, and everyone in between. Walk right in, no appointment needed." data-es="Excelentes cortes para todos — niños, padres, abuelos y todos los demás. Entra sin cita, siempre bienvenido.">
+      Great cuts for everyone — kids, parents, grandpas, and everyone in between. Walk right in, no appointment needed.
+    </p>
+
+    <div class="cta-row">
+      <a href="#visit" class="btn-red" data-en="Book Now" data-es="Reserva Ahora">Book Now</a>
+      <a href="tel:+15557234567" class="btn-blue-outline" data-en="Call Us" data-es="Llámanos">Call Us</a>
+    </div>
+
+    <p class="hero-note" data-en="Walk-ins always welcome · No appointment necessary" data-es="Sin cita necesaria · Clientes sin cita bienvenidos">
+      Walk-ins always welcome · No appointment necessary
+    </p>
+
+  </div>
+</section>
+
+
+<!-- ===== 2 · SERVICES ===== -->
+<section class="services">
+  <div class="wrap">
+
+    <div class="sec-top">
+      <span class="eyebrow" data-en="What We Offer" data-es="Lo Que Ofrecemos">What We Offer</span>
+      <h2 class="sec-h" data-en="Services &amp; Prices" data-es="Servicios y Precios">Services &amp; Prices</h2>
+    </div>
+
+    <!-- BARBER SERVICES — blue cards -->
+    <div class="svc-cat">
+      <div class="svc-cat-hd">
+        <span class="cat-label blue" data-en="✂  Barber Services" data-es="✂  Servicios de Barbería">✂  Barber Services</span>
+      </div>
+
+      <div class="svc-grid">
+        <div class="svc-card blue-card">
+          <p class="c-name" data-en="Haircut" data-es="Corte de Cabello">Haircut</p>
+          <p class="c-desc">Classic cut, any length or style. Scissors, comb, and a clean finish.</p>
+          <div class="c-foot">
+            <span class="c-price">$20</span>
+            <button class="c-book-btn" data-en="Book" data-es="Reservar">Book</button>
+          </div>
+        </div>
+
+        <div class="svc-card blue-card">
+          <p class="c-name" data-en="Kids Cut" data-es="Corte de Niños">Kids Cut</p>
+          <p class="c-desc">Gentle and patient. Fun for little ones, easy on the parents.</p>
+          <div class="c-foot">
+            <span class="c-price">$15</span>
+            <button class="c-book-btn" data-en="Book" data-es="Reservar">Book</button>
+          </div>
+        </div>
+
+        <div class="svc-card blue-card">
+          <p class="c-name" data-en="Beard Trim" data-es="Arreglo de Barba">Beard Trim</p>
+          <p class="c-desc">Shaped to your face and cleaned at the neck. Looking sharp in 20 minutes.</p>
+          <div class="c-foot">
+            <span class="c-price">$12</span>
+            <button class="c-book-btn" data-en="Book" data-es="Reservar">Book</button>
+          </div>
+        </div>
+
+        <div class="svc-card blue-card">
+          <p class="c-name" data-en="Fade" data-es="Degradado">Fade</p>
+          <p class="c-desc">Skin, low, mid, or high — blended smooth and clean every time.</p>
+          <div class="c-foot">
+            <span class="c-price">$25</span>
+            <button class="c-book-btn" data-en="Book" data-es="Reservar">Book</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SALON SERVICES — rose cards -->
+    <div class="svc-cat">
+      <div class="svc-cat-hd">
+        <span class="cat-label red" data-en="✦  Salon Services" data-es="✦  Servicios de Salón">✦  Salon Services</span>
+      </div>
+
+      <div class="svc-grid">
+        <div class="svc-card rose-card">
+          <p class="c-name" data-en="Hair Styling" data-es="Peinado y Estilo">Hair Styling</p>
+          <p class="c-desc">Blow-out, waves, or a finished look for any occasion — we've got you.</p>
+          <div class="c-foot">
+            <span class="c-price">$30</span>
+            <button class="c-book-btn" data-en="Book" data-es="Reservar">Book</button>
+          </div>
+        </div>
+
+        <div class="svc-card rose-card">
+          <p class="c-name" data-en="Color" data-es="Color de Cabello">Color</p>
+          <p class="c-desc">Full color, highlights, or a quick touch-up. Ask us what works for you.</p>
+          <div class="c-foot">
+            <span class="c-price">$50</span>
+            <button class="c-book-btn" data-en="Book" data-es="Reservar">Book</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="svc-note" data-en="All cuts include a warm towel finish. &nbsp;·&nbsp; Prices may vary for longer styles." data-es="Todos los cortes incluyen toalla caliente. &nbsp;·&nbsp; Precios pueden variar para estilos más largos.">
+      All cuts include a warm towel finish. &nbsp;·&nbsp; Prices may vary for longer styles.
+    </p>
+
+  </div>
+</section>
+
+
+<!-- ===== 3 · COMMUNITY BLURB ===== -->
+<section class="community">
+  <div class="wrap">
+    <div class="comm-inner">
+
+      <span class="eyebrow" data-en="Open to Everyone" data-es="Abiertos para Todos">Open to Everyone</span>
+
+      <h2 class="comm-h" data-en="Everyone's Welcome Here" data-es="Todos Son Bienvenidos Aquí">
+        Everyone's Welcome Here
+      </h2>
+
+      <p class="comm-p" data-en="Corner Cuts is your home base — for grandpas and little ones, for the quick trim before a big day, for the Saturday morning family routine. No appointment? No problem. We know your name. We speak your language." data-es="Corner Cuts es tu base — para abuelos y niños, para el corte rápido antes de un día importante, para la rutina familiar del sábado. ¿Sin cita? No hay problema. Conocemos tu nombre. Hablamos tu idioma.">
+        Corner Cuts is your home base — for grandpas and little ones, for the quick trim before a big day, for the Saturday morning family routine. No appointment? No problem. We know your name. We speak your language.
+      </p>
+
+      <div class="comm-pills">
+        <span class="comm-pill" data-en="Walk-Ins Welcome" data-es="Sin Cita Bienvenido">Walk-Ins Welcome</span>
+        <span class="comm-pill" data-en="Families Welcome" data-es="Familias Bienvenidas">Families Welcome</span>
+        <span class="comm-pill">Se Habla Español</span>
+        <span class="comm-pill" data-en="Kids Friendly" data-es="Amigable para Niños">Kids Friendly</span>
+      </div>
+
+      <a href="#visit" class="btn-white" data-en="Come Find Us" data-es="Ven a Visitarnos">Come Find Us</a>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== 4 · GALLERY ===== -->
+<section class="gallery">
+  <div class="wrap">
+
+    <div class="sec-top">
+      <span class="eyebrow" data-en="The Shop" data-es="La Barbería">The Shop</span>
+      <h2 class="sec-h" data-en="Come Take a Look" data-es="Ven a Conocernos">Come Take a Look</h2>
+    </div>
+
+    <div class="photo-grid">
+      <div class="gphoto">
+        <span class="ph-ico">✂</span>
+        <span class="ph-lbl">Photo</span>
+        <span class="ph-cap">Shop Interior</span>
+      </div>
+      <div class="gphoto">
+        <span class="ph-ico">✂</span>
+        <span class="ph-lbl">Photo</span>
+        <span class="ph-cap">The Team</span>
+      </div>
+      <div class="gphoto">
+        <span class="ph-ico">✂</span>
+        <span class="ph-lbl">Photo</span>
+        <span class="ph-cap">Kids' Corner</span>
+      </div>
+      <div class="gphoto">
+        <span class="ph-ico">✂</span>
+        <span class="ph-lbl">Photo</span>
+        <span class="ph-cap">Fresh Cuts</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ===== 5 · HOURS & CONTACT ===== -->
+<section class="visit" id="visit">
+  <div class="wrap">
+
+    <div class="sec-top">
+      <span class="eyebrow" data-en="Visit Us" data-es="Visítanos">Visit Us</span>
+      <h2 class="sec-h" data-en="Hours &amp; Location" data-es="Horario y Ubicación">Hours &amp; Location</h2>
+    </div>
+
+    <div class="info-grid">
+
+      <!-- Hours card -->
+      <div class="info-card">
+        <span class="ic-lbl" data-en="Shop Hours" data-es="Horario de Atención">Shop Hours</span>
+        <table class="htbl">
+          <tr>
+            <td data-en="Monday – Friday" data-es="Lunes – Viernes">Monday – Friday</td>
+            <td>9:00 AM – 7:00 PM</td>
+          </tr>
+          <tr>
+            <td data-en="Saturday" data-es="Sábado">Saturday</td>
+            <td>9:00 AM – 5:00 PM</td>
+          </tr>
+          <tr class="closed">
+            <td data-en="Sunday" data-es="Domingo">Sunday</td>
+            <td data-en="Closed" data-es="Cerrado">Closed</td>
+          </tr>
+        </table>
+        <p class="hours-note" data-en="Walk-ins welcome all day, every day we're open!" data-es="¡Clientes sin cita bienvenidos todo el día, cada día que estamos abiertos!">
+          Walk-ins welcome all day, every day we're open!
+        </p>
+      </div>
+
+      <!-- Contact card -->
+      <div class="info-card">
+        <span class="ic-lbl" data-en="Get in Touch" data-es="Contáctanos">Get in Touch</span>
+        <div class="crows">
+          <div class="crow">
+            <span class="crow-ico" aria-hidden="true">📍</span>
+            <div class="crow-txt">
+              <strong data-en="Address" data-es="Dirección">Address</strong>
+              321 Elm Street, Suite A<br>
+              [Your Town], [State] [ZIP]
+            </div>
+          </div>
+          <div class="crow">
+            <span class="crow-ico" aria-hidden="true">📞</span>
+            <div class="crow-txt">
+              <strong data-en="Phone" data-es="Teléfono">Phone</strong>
+              <a href="tel:+15557234567">(555) 723-4567</a>
+            </div>
+          </div>
+          <div class="crow">
+            <span class="crow-ico" aria-hidden="true">📸</span>
+            <div class="crow-txt">
+              <strong data-en="Follow us" data-es="Síguenos">Follow us</strong>
+              <a class="ig-link" href="https://instagram.com/cornercutsshop" target="_blank" rel="noopener">@cornercutsshop</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="wrap">
+    <p class="f-name">Corner <span class="word-cuts">Cuts</span></p>
+    <p class="f-tagline" data-en="Your neighborhood's barbershop and salon." data-es="La barbería y salón de tu vecindario.">
+      Your neighborhood's barbershop and salon.
+    </p>
+    <div class="f-links">
+      <a href="#services" data-en="Services" data-es="Servicios">Services</a>
+      <a href="#visit"    data-en="Hours"    data-es="Horario">Hours</a>
+      <a href="tel:+15557234567">(555) 723-4567</a>
+      <a href="https://instagram.com/cornercutsshop" target="_blank" rel="noopener">Instagram</a>
+    </div>
+    <p class="f-copy" data-en="© 2024 Corner Cuts Barbershop · All rights reserved" data-es="© 2024 Corner Cuts Barbershop · Todos los derechos reservados">
+      © 2024 Corner Cuts Barbershop · All rights reserved
+    </p>
+  </div>
+</footer>
+
+
+<script>
+/* ============================================================
+   EN / ES LANGUAGE TOGGLE
+   
+   Every translatable element has data-en and data-es attributes.
+   setLang() iterates all of them and sets textContent to the
+   chosen language. Works on leaf elements only (no child HTML).
+   
+   The html[lang] attribute is also updated for accessibility.
+   ============================================================ */
+function setLang(lang) {
+  /* Swap all translatable text nodes */
+  document.querySelectorAll('[data-en]').forEach(function (el) {
+    var str = el.getAttribute('data-' + lang);
+    if (str !== null) el.textContent = str;
+  });
+
+  /* html lang attribute — helps screen readers */
+  document.documentElement.lang = lang;
+
+  /* Page title */
+  document.title = lang === 'en'
+    ? 'Corner Cuts Barbershop \u2014 Your Neighborhood Shop'
+    : 'Corner Cuts Barbershop \u2014 Tu Barber\u00EDa del Barrio';
+
+  /* Toggle button states */
+  var btnEn = document.getElementById('btn-en');
+  var btnEs = document.getElementById('btn-es');
+  btnEn.classList.toggle('active', lang === 'en');
+  btnEs.classList.toggle('active', lang === 'es');
+  btnEn.setAttribute('aria-pressed', String(lang === 'en'));
+  btnEs.setAttribute('aria-pressed', String(lang === 'es'));
+}
+</script>
+
+</body>
+</html>
